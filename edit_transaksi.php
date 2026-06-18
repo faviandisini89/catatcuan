@@ -13,7 +13,7 @@ $transaksi = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 $kategori = mysqli_query($koneksi, "SELECT * FROM kategori ORDER BY jenis, nama_kategori");
 ?>
 <main class="container py-4">
-    <div class="form-card reveal mx-auto">
+    <div class="form-card reveal mx-auto" data-aos="zoom-in" data-aos-duration="800">
         <h3 class="fw-bold mb-2">Edit Transaksi</h3>
         <p class="text-muted mb-4">User hanya bisa mengedit transaksi miliknya sendiri.</p>
         <?php if (!$transaksi): ?>

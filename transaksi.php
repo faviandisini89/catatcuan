@@ -35,8 +35,8 @@ mysqli_stmt_execute($stmt);
 $data = mysqli_stmt_get_result($stmt);
 ?>
 <main class="container py-4">
-    <div class="page-heading reveal"><div><h2 class="fw-bold">Transaksi Keuangan</h2><p class="text-muted">Kelola pemasukan dan pengeluaran pribadimu.</p></div><a href="tambah_transaksi.php" class="btn btn-primary rounded-pill"><i class="bi bi-plus-circle"></i> Tambah Transaksi</a></div>
-    <div class="content-card reveal mb-4">
+    <div class="page-heading reveal" data-aos="fade-down" data-aos-duration="700"><div><h2 class="fw-bold">Transaksi Keuangan</h2><p class="text-muted">Kelola pemasukan dan pengeluaran pribadimu.</p></div><a href="tambah_transaksi.php" class="btn btn-primary rounded-pill"><i class="bi bi-plus-circle"></i> Tambah Transaksi</a></div>
+    <div class="content-card reveal mb-4" data-aos="fade-up" data-aos-duration="700">
         <form class="row g-3" method="get">
             <div class="col-md-3"><label class="form-label">Jenis</label><select name="jenis" class="form-select"><option value="">Semua</option><option value="Pemasukan" <?= $jenis==='Pemasukan'?'selected':''; ?>>Pemasukan</option><option value="Pengeluaran" <?= $jenis==='Pengeluaran'?'selected':''; ?>>Pengeluaran</option></select></div>
             <div class="col-md-3"><label class="form-label">Bulan</label><input type="month" name="bulan" class="form-control" value="<?= e($bulan); ?>"></div>
@@ -44,7 +44,7 @@ $data = mysqli_stmt_get_result($stmt);
             <div class="col-md-2 d-flex align-items-end gap-2"><button class="btn btn-primary w-100" type="submit">Filter</button><a href="transaksi.php" class="btn btn-light">Reset</a></div>
         </form>
     </div>
-    <div class="content-card reveal">
+    <div class="content-card reveal" data-aos="fade-up" data-aos-delay="150" data-aos-duration="800">
         <div class="table-responsive">
             <table class="table table-hover align-middle">
                 <thead><tr><th>No</th><th>Tanggal</th><th>Jenis</th><th>Kategori</th><th>Jumlah</th><th>Keterangan</th><th>Aksi</th></tr></thead>

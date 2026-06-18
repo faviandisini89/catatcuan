@@ -10,13 +10,13 @@ mysqli_stmt_execute($stmt);
 $data = mysqli_stmt_get_result($stmt);
 ?>
 <main class="container py-4">
-    <div class="page-heading reveal">
+    <div class="page-heading reveal" data-aos="fade-down" data-aos-duration="700">
         <div><h2 class="fw-bold">Target Tabungan</h2><p class="text-muted">Pantau progres tabungan pribadimu.</p></div>
         <a href="tambah_target.php" class="btn btn-primary rounded-pill"><i class="bi bi-plus-circle"></i> Tambah Target</a>
     </div>
     <div class="row g-4">
-        <?php if (mysqli_num_rows($data) > 0): while($row = mysqli_fetch_assoc($data)): $progress = progress_target($row['nominal_terkumpul'], $row['target_nominal']); $sisa = max(0, $row['target_nominal'] - $row['nominal_terkumpul']); ?>
-            <div class="col-md-6 col-xl-4 reveal">
+        <?php $i = 0; if (mysqli_num_rows($data) > 0): while($row = mysqli_fetch_assoc($data)): $progress = progress_target($row['nominal_terkumpul'], $row['target_nominal']); $sisa = max(0, $row['target_nominal'] - $row['nominal_terkumpul']); ?>
+            <div class="col-md-6 col-xl-4 reveal" data-aos="fade-up" data-aos-delay="<?= $i++ * 100; ?>" data-aos-duration="800">
                 <div class="content-card target-card h-100">
                     <div class="d-flex justify-content-between align-items-start mb-3">
                         <div>

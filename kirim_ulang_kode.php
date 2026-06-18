@@ -51,7 +51,7 @@ if ($email === '') {
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-md-8 col-lg-5">
-                <div class="auth-card reveal text-center">
+                <div class="auth-card reveal text-center" data-aos="zoom-in" data-aos-duration="800">
                     <div class="feature-icon mx-auto mb-3">
                         <i class="bi bi-envelope-arrow-up"></i>
                     </div>

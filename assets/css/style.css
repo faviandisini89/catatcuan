@@ -810,3 +810,1058 @@ a {
 .tracking-widest {
     letter-spacing: 0.25em;
 }
+
+/* ============================================
+   LANDING PAGE — NEW ADDITIONS
+   ============================================ */
+
+/* --- Hero Section extras --- */
+.min-vh-80 {
+    min-height: 80vh;
+}
+
+.hero-btn-main {
+    background: #fff;
+    color: var(--dark);
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+.hero-btn-main:hover {
+    background: #f0fafa;
+    color: var(--primary-dark);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.16);
+}
+
+/* Hero particles */
+.hero-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hero-particles span {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    animation: particleFloat 8s infinite ease-in-out;
+}
+
+.hero-particles span:nth-child(1) { width: 180px; height: 180px; top: -40px; left: 8%; animation-delay: 0s; }
+.hero-particles span:nth-child(2) { width: 100px; height: 100px; top: 60%; left: 2%; animation-delay: 2s; }
+.hero-particles span:nth-child(3) { width: 240px; height: 240px; top: 20%; right: -60px; animation-delay: 1s; }
+.hero-particles span:nth-child(4) { width: 80px; height: 80px; bottom: 10%; left: 30%; animation-delay: 3s; }
+.hero-particles span:nth-child(5) { width: 140px; height: 140px; bottom: -30px; right: 15%; animation-delay: 0.5s; }
+.hero-particles span:nth-child(6) { width: 60px; height: 60px; top: 40%; left: 50%; animation-delay: 4s; }
+
+.hero-section {
+    position: relative;
+    z-index: 0;
+}
+
+.hero-section .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Floating card animation */
+.floating-card {
+    animation: floatCard 5s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-14px); }
+}
+
+/* Hero badge floating */
+.hero-badge-float {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 999px;
+    padding: 8px 16px;
+    color: #fff;
+    margin-top: 18px;
+    backdrop-filter: blur(8px);
+    font-size: 0.85rem;
+    animation: floatBadge 3.5s ease-in-out infinite 1.5s;
+}
+
+@keyframes floatBadge {
+    0%, 100% { transform: translateY(0px) rotate(-1deg); }
+    50%       { transform: translateY(-6px) rotate(1deg); }
+}
+
+/* Hero typing */
+.hero-typing-wrapper {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.typing-text {
+    font-size: 1.4rem;
+    color: #fff;
+    border-right: 3px solid rgba(255,255,255,0.85);
+    padding-right: 4px;
+    min-height: 1.8rem;
+    display: inline-block;
+    animation: blinkCaret 0.75s step-end infinite;
+}
+
+@keyframes blinkCaret {
+    0%, 100% { border-color: rgba(255,255,255,0.85); }
+    50%       { border-color: transparent; }
+}
+
+/* Hero wave divider */
+.hero-wave {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    line-height: 0;
+    z-index: 1;
+}
+
+.hero-wave svg {
+    width: 100%;
+    height: 60px;
+}
+
+/* --- Section tag label --- */
+.section-tag {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(14,165,163,0.12), rgba(37,99,235,0.1));
+    color: var(--primary);
+    border: 1px solid rgba(14,165,163,0.22);
+    border-radius: 999px;
+    padding: 5px 16px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.section-tag-light {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.92);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 999px;
+    padding: 5px 16px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    backdrop-filter: blur(6px);
+}
+
+/* --- Section backgrounds --- */
+.section-highlight {
+    background: var(--soft);
+    padding-top: 64px;
+    padding-bottom: 64px;
+}
+
+.section-features {
+    background: #f8faff;
+}
+
+/* --- Stat highlight cards --- */
+.stat-highlight-card {
+    border-radius: 24px;
+    padding: 28px 20px;
+    background: #fff;
+    border: 1px solid rgba(15,23,42,0.05);
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+}
+
+.stat-highlight-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.stat-hl-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    margin: 0 auto 12px;
+    transition: var(--transition);
+}
+
+.stat-highlight-card:hover .stat-hl-icon {
+    transform: scale(1.12) rotate(8deg);
+}
+
+.stat-hl-number {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.stat-hl-label {
+    font-size: 1rem;
+    margin-bottom: 6px;
+}
+
+/* Color variants */
+.stat-highlight-blue  .stat-hl-icon { background: rgba(37,99,235,0.1); color: #2563eb; }
+.stat-highlight-blue  .stat-hl-number { color: #2563eb; }
+.stat-highlight-teal  .stat-hl-icon { background: rgba(14,165,163,0.1); color: var(--primary); }
+.stat-highlight-teal  .stat-hl-number { color: var(--primary); }
+.stat-highlight-purple .stat-hl-icon { background: rgba(124,58,237,0.1); color: #7c3aed; }
+.stat-highlight-purple .stat-hl-number { color: #7c3aed; }
+.stat-highlight-green  .stat-hl-icon { background: rgba(22,163,74,0.1); color: #16a34a; }
+.stat-highlight-green  .stat-hl-number { color: #16a34a; }
+
+/* --- About section visual --- */
+.about-visual {
+    position: relative;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-gradient-bg {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    background: radial-gradient(circle, rgba(14,165,163,0.15), rgba(37,99,235,0.08));
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.about-card-stack {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+}
+
+.abt-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 16px 20px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(15,23,42,0.05);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    transition: var(--transition);
+    margin-bottom: 14px;
+}
+
+.abt-card:hover {
+    transform: translateX(8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.abt-card i {
+    font-size: 28px;
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+.abt-card-2 i { color: #dc2626; }
+.abt-card-3 i { color: #2563eb; }
+
+.abt-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.abt-val {
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.about-point {
+    display: flex;
+    align-items: center;
+    background: var(--soft);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--dark);
+    transition: var(--transition);
+}
+
+.about-point:hover {
+    background: rgba(14,165,163,0.07);
+    transform: translateX(4px);
+}
+
+/* --- Step cards --- */
+.step-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 32px 24px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(15,23,42,0.04);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.step-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--blue));
+    border-radius: 24px 24px 0 0;
+}
+
+.step-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.step-number {
+    font-size: 3rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--primary), var(--blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 12px;
+}
+
+.step-icon-wrap {
+    width: 62px;
+    height: 62px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(14,165,163,0.1), rgba(37,99,235,0.1));
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    color: var(--primary);
+    margin: 0 auto 16px;
+    transition: var(--transition);
+}
+
+.step-card:hover .step-icon-wrap {
+    transform: scale(1.12) rotate(6deg);
+    background: linear-gradient(135deg, rgba(14,165,163,0.18), rgba(37,99,235,0.18));
+}
+
+/* --- Keunggulan cards --- */
+.keunggulan-card {
+    background: #fff;
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(15,23,42,0.04);
+    transition: var(--transition);
+}
+
+.keunggulan-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(14,165,163,0.1);
+}
+
+.keunggulan-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(14,165,163,0.1), rgba(37,99,235,0.1));
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    color: var(--primary);
+    margin-bottom: 16px;
+    transition: var(--transition);
+}
+
+.keunggulan-card:hover .keunggulan-icon {
+    transform: scale(1.12) rotate(-6deg);
+    background: linear-gradient(135deg, rgba(14,165,163,0.18), rgba(37,99,235,0.18));
+}
+
+/* --- Security section --- */
+.section-security {
+    background: linear-gradient(135deg, var(--primary-dark), var(--blue));
+    position: relative;
+    overflow: hidden;
+}
+
+.section-security::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 70% 30%, rgba(255,255,255,0.08), transparent 50%);
+}
+
+.section-security .container {
+    position: relative;
+    z-index: 1;
+}
+
+.security-point {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 14px;
+    backdrop-filter: blur(8px);
+    transition: var(--transition);
+}
+
+.security-point:hover {
+    background: rgba(255,255,255,0.14);
+    transform: translateX(4px);
+}
+
+.security-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.15);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.security-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.security-shield-wrap {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.security-shield-icon {
+    font-size: 90px;
+    color: rgba(255,255,255,0.92);
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 0 30px rgba(255,255,255,0.3));
+    animation: shieldPulse 3s ease-in-out infinite;
+}
+
+@keyframes shieldPulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 20px rgba(255,255,255,0.2)); }
+    50%       { transform: scale(1.06); filter: drop-shadow(0 0 40px rgba(255,255,255,0.45)); }
+}
+
+.security-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.15);
+    animation: ringExpand 3s ease-out infinite;
+}
+
+.security-ring-1 { width: 130px; height: 130px; animation-delay: 0s; }
+.security-ring-2 { width: 180px; height: 180px; animation-delay: 1s; }
+.security-ring-3 { width: 230px; height: 230px; animation-delay: 2s; }
+
+@keyframes ringExpand {
+    0%   { transform: scale(0.8); opacity: 0.6; }
+    100% { transform: scale(1.4); opacity: 0; }
+}
+
+.security-badge-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 280px;
+}
+
+.sec-badge {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 999px;
+    padding: 10px 20px;
+    color: #fff;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-align: center;
+    backdrop-filter: blur(6px);
+    transition: var(--transition);
+}
+
+.sec-badge:hover {
+    background: rgba(255,255,255,0.18);
+    transform: scale(1.03);
+}
+
+/* --- FAQ accordion --- */
+.faq-accordion .faq-item {
+    border: 1px solid rgba(15,23,42,0.06);
+    border-radius: 16px !important;
+    margin-bottom: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.faq-accordion .faq-item:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.faq-accordion .accordion-button {
+    background: #fff;
+    color: var(--dark);
+    font-weight: 600;
+    border-radius: 16px !important;
+    font-size: 0.95rem;
+    padding: 18px 22px;
+}
+
+.faq-accordion .accordion-button:not(.collapsed) {
+    background: linear-gradient(135deg, rgba(14,165,163,0.05), rgba(37,99,235,0.04));
+    color: var(--primary);
+    box-shadow: none;
+}
+
+.faq-accordion .accordion-button:focus {
+    box-shadow: none;
+    outline: none;
+}
+
+.faq-accordion .accordion-button::after {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%230ea5a3'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+}
+
+.faq-accordion .accordion-body {
+    background: #fff;
+    color: var(--muted);
+    font-size: 0.92rem;
+    padding: 0 22px 18px;
+    line-height: 1.7;
+}
+
+/* --- CTA section --- */
+.section-cta {
+    background: var(--soft);
+}
+
+.cta-card {
+    background: linear-gradient(135deg, var(--primary-dark), var(--blue));
+    border-radius: 36px;
+    padding: 64px 40px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(14,165,163,0.28);
+}
+
+.cta-glow {
+    position: absolute;
+    top: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255,255,255,0.1), transparent 70%);
+    pointer-events: none;
+}
+
+.cta-btn-main {
+    background: #fff;
+    color: var(--dark);
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.16);
+    transition: var(--transition);
+}
+
+.cta-btn-main:hover {
+    background: #f0fafa;
+    color: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(0,0,0,0.2);
+}
+
+/* --- Particle float animation --- */
+@keyframes particleFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50%       { transform: translateY(-20px) scale(1.04); }
+}
+
+/* --- Responsive tweaks for landing --- */
+@media (max-width: 768px) {
+    .hero-typing-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cta-card {
+        padding: 40px 22px;
+        border-radius: 24px;
+    }
+
+    .stat-hl-number {
+        font-size: 1.6rem;
+    }
+
+    .about-visual {
+        min-height: 250px;
+    }
+
+    .security-visual {
+        margin-top: 32px;
+    }
+
+    .hero-wave svg {
+        height: 40px;
+    }
+
+    .hero-float-icons,
+    .security-particles,
+    .cta-float-icons { display: none; }
+}
+
+/* ============================================
+   ENHANCED FLOATING ANIMATIONS — VISUAL MAGIC
+   ============================================ */
+
+/* --- Smooth scroll behavior --- */
+html {
+    scroll-behavior: smooth;
+}
+
+/* --- Navbar anchor active --- */
+.nav-anchor.active {
+    background: rgba(255,255,255,0.18) !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+}
+
+/* ======================================
+   HERO BLOBS — Large ambient background orbs
+   ====================================== */
+.hero-blobs {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.22;
+    animation: blobDrift 12s ease-in-out infinite alternate;
+}
+
+.blob-1 {
+    width: 420px; height: 420px;
+    background: radial-gradient(circle, #38bdf8, #2563eb);
+    top: -120px; left: -80px;
+    animation-delay: 0s;
+    animation-duration: 14s;
+}
+
+.blob-2 {
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, #0ea5a3, #7c3aed);
+    bottom: -60px; right: -60px;
+    animation-delay: -4s;
+    animation-duration: 11s;
+}
+
+.blob-3 {
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, #f0abfc, #2563eb);
+    top: 40%; left: 45%;
+    animation-delay: -7s;
+    animation-duration: 9s;
+}
+
+@keyframes blobDrift {
+    0%   { transform: translate(0, 0) scale(1) rotate(0deg); }
+    33%  { transform: translate(30px, -20px) scale(1.05) rotate(5deg); }
+    66%  { transform: translate(-20px, 15px) scale(0.97) rotate(-3deg); }
+    100% { transform: translate(10px, 30px) scale(1.02) rotate(8deg); }
+}
+
+/* ======================================
+   HERO FLOATING ICONS — Icon mengambang di hero
+   ====================================== */
+.hero-float-icons {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.flt-icon {
+    position: absolute;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 18px;
+    padding: 12px 14px;
+    color: rgba(255,255,255,0.85);
+    font-size: 22px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    animation: iconFloat 6s ease-in-out infinite;
+}
+
+.flt-icon-1 { top: 12%; left: 4%;   animation-delay: 0s;    animation-duration: 7s;  font-size: 26px; }
+.flt-icon-2 { top: 65%; left: 2%;   animation-delay: 1.5s;  animation-duration: 8s;  font-size: 20px; }
+.flt-icon-3 { top: 8%;  right: 3%;  animation-delay: 0.8s;  animation-duration: 6.5s; font-size: 24px; }
+.flt-icon-4 { bottom: 22%; right: 4%; animation-delay: 2.5s; animation-duration: 7.5s; font-size: 22px; }
+.flt-icon-5 { top: 38%; left: 1%;   animation-delay: 3s;    animation-duration: 9s;  font-size: 18px; }
+.flt-icon-6 { bottom: 8%; left: 28%; animation-delay: 1s;   animation-duration: 6s;  font-size: 20px; }
+
+@keyframes iconFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg);   opacity: 0.8; }
+    25%       { transform: translateY(-12px) rotate(4deg);  opacity: 1; }
+    50%       { transform: translateY(-6px) rotate(-2deg);  opacity: 0.9; }
+    75%       { transform: translateY(-16px) rotate(6deg);  opacity: 1; }
+}
+
+/* ======================================
+   HERO MINI FLOAT CARDS — Badge mengambang di pojok card hero
+   ====================================== */
+.hero-card-wrapper {
+    position: relative;
+}
+
+.hero-mini-float {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 999px;
+    padding: 9px 18px;
+    color: #fff;
+    font-size: 0.82rem;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    white-space: nowrap;
+    z-index: 10;
+}
+
+.hero-mini-float-tl {
+    top: -18px;
+    left: -20px;
+    animation: minifloatA 4s ease-in-out infinite;
+}
+
+.hero-mini-float-br {
+    bottom: -18px;
+    right: -16px;
+    animation: minifloatB 4.5s ease-in-out infinite 1.2s;
+}
+
+@keyframes minifloatA {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50%       { transform: translateY(-10px) rotate(2deg); }
+}
+
+@keyframes minifloatB {
+    0%, 100% { transform: translateY(0) rotate(2deg); }
+    50%       { transform: translateY(-8px) rotate(-3deg); }
+}
+
+/* ======================================
+   TRUST BADGES — Row badge kecil di bawah tombol hero
+   ====================================== */
+.hero-trust-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.hero-trust-badge {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.9);
+    font-weight: 600;
+    backdrop-filter: blur(6px);
+    transition: var(--transition);
+}
+
+.hero-trust-badge:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateY(-2px);
+}
+
+/* ======================================
+   ABOUT ORB DECORATIONS — Lingkaran dekorasi di seksi Tentang
+   ====================================== */
+.about-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(30px);
+    pointer-events: none;
+    animation: orbPulse 5s ease-in-out infinite;
+}
+
+.about-orb-1 {
+    width: 120px; height: 120px;
+    background: rgba(14,165,163,0.25);
+    bottom: 10%; right: 5%;
+    animation-delay: 0s;
+}
+
+.about-orb-2 {
+    width: 80px; height: 80px;
+    background: rgba(37,99,235,0.2);
+    top: 15%; left: 5%;
+    animation-delay: 1.5s;
+}
+
+@keyframes orbPulse {
+    0%, 100% { transform: scale(1);    opacity: 0.6; }
+    50%       { transform: scale(1.25); opacity: 1; }
+}
+
+/* ======================================
+   SECURITY PARTICLES — Ikon terbang di section keamanan
+   ====================================== */
+.security-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.sec-particle {
+    position: absolute;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 14px;
+    padding: 10px 12px;
+    color: rgba(255,255,255,0.6);
+    font-size: 20px;
+    backdrop-filter: blur(6px);
+    animation: secParticleFloat 7s ease-in-out infinite;
+}
+
+.sec-p-1 { top: 10%;  left: 3%;   animation-delay: 0s;   animation-duration: 8s; }
+.sec-p-2 { top: 60%;  left: 1%;   animation-delay: 2s;   animation-duration: 6s; }
+.sec-p-3 { top: 15%;  right: 2%;  animation-delay: 1s;   animation-duration: 9s; }
+.sec-p-4 { bottom: 15%; right: 3%; animation-delay: 3s;  animation-duration: 7s; }
+
+@keyframes secParticleFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg);    opacity: 0.5; }
+    33%       { transform: translateY(-15px) rotate(8deg); opacity: 0.9; }
+    66%       { transform: translateY(-5px) rotate(-5deg); opacity: 0.7; }
+}
+
+/* ======================================
+   CTA FLOATING ICONS — Ikon berputar di section CTA
+   ====================================== */
+.cta-float-icons {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.cta-fi {
+    position: absolute;
+    font-size: 28px;
+    color: rgba(255,255,255,0.15);
+    animation: ctaIconSpin 10s linear infinite;
+}
+
+.cta-fi-1 { top: 10%;  left: 5%;   animation-delay: 0s;   font-size: 36px; }
+.cta-fi-2 { top: 15%;  right: 6%;  animation-delay: 2.5s; font-size: 30px; animation-direction: reverse; }
+.cta-fi-3 { bottom: 12%; left: 8%; animation-delay: 5s;   font-size: 32px; }
+.cta-fi-4 { bottom: 10%; right: 5%; animation-delay: 7.5s; font-size: 26px; animation-direction: reverse; }
+
+@keyframes ctaIconSpin {
+    0%   { transform: translateY(0) rotate(0deg)   scale(1); }
+    25%  { transform: translateY(-14px) rotate(90deg) scale(1.1); }
+    50%  { transform: translateY(-6px)  rotate(180deg) scale(1); }
+    75%  { transform: translateY(-18px) rotate(270deg) scale(1.05); }
+    100% { transform: translateY(0) rotate(360deg) scale(1); }
+}
+
+/* ======================================
+   HERO CARD enhanced floating
+   ====================================== */
+.floating-card {
+    animation: floatCard 5s ease-in-out infinite !important;
+    transform-origin: center center;
+}
+
+@keyframes floatCard {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    30%       { transform: translateY(-12px) rotate(0.8deg); }
+    60%       { transform: translateY(-6px)  rotate(-0.5deg); }
+}
+
+/* Glow pulse on hero card */
+.hero-card.glass-card {
+    animation: floatCard 5s ease-in-out infinite, cardGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes cardGlow {
+    0%   { box-shadow: 0 25px 70px rgba(15,23,42,0.22); }
+    100% { box-shadow: 0 25px 70px rgba(15,23,42,0.22), 0 0 40px rgba(255,255,255,0.08); }
+}
+
+/* ==========================================================================
+   PREMIUM CUSTOM STYLING & ANIMATIONS FOR ALL APP PAGES
+   ========================================================================== */
+
+/* --- Glowing Flowing Orbs in Background --- */
+.page-content {
+    position: relative;
+    min-height: 100vh;
+    background: radial-gradient(circle at 10% 20%, rgba(14, 165, 163, 0.03) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(37, 99, 235, 0.02) 0%, transparent 40%),
+                var(--soft);
+    z-index: 1;
+}
+
+.page-content::before,
+.page-content::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.5;
+    animation: floatingGlobalBlobs 15s ease-in-out infinite alternate;
+}
+
+.page-content::before {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(14, 165, 163, 0.1) 0%, transparent 80%);
+    top: 15%;
+    left: -100px;
+}
+
+.page-content::after {
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, transparent 80%);
+    bottom: 20%;
+    right: -150px;
+    animation-delay: 2.5s;
+    animation-duration: 20s;
+}
+
+@keyframes floatingGlobalBlobs {
+    0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+    50% {
+        transform: translate(40px, -30px) scale(1.08) rotate(90deg);
+    }
+    100% {
+        transform: translate(80px, 30px) scale(1.18) rotate(180deg);
+    }
+}
+
+/* --- Premium Interactive Hover Effects for Cards --- */
+.content-card, .feature-card, .target-card, .mini-profile, .target-mini {
+    transition: var(--transition) !important;
+}
+
+.content-card:hover, .target-card:hover {
+    transform: translateY(-8px) scale(1.008) !important;
+    box-shadow: 0 22px 55px rgba(15, 23, 42, 0.08), 0 0 25px rgba(14, 165, 163, 0.04) !important;
+    border-color: rgba(14, 165, 163, 0.15) !important;
+}
+
+.target-mini:hover {
+    transform: translateY(-4px) scale(1.01) !important;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05) !important;
+}
+
+/* --- Staggered floating animations for dashboard stat cards --- */
+.float-delay-1 { animation: floatStatCard 6s ease-in-out infinite; }
+.float-delay-2 { animation: floatStatCard 6s ease-in-out infinite 1.2s; }
+.float-delay-3 { animation: floatStatCard 6s ease-in-out infinite 2.4s; }
+.float-delay-4 { animation: floatStatCard 6s ease-in-out infinite 3.6s; }
+
+@keyframes floatStatCard {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-8px) rotate(0.4deg);
+    }
+}
+
+/* --- Form and Authentication Panel Glassmorphism --- */
+.form-card, .auth-card {
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06) !important;
+    border-radius: var(--radius) !important;
+    transition: var(--transition);
+}
+
+.form-card:hover, .auth-card:hover {
+    box-shadow: 0 32px 75px rgba(15, 23, 42, 0.1) !important;
+    transform: translateY(-6px) scale(1.005);
+    border-color: rgba(14, 165, 163, 0.2) !important;
+}
+
+/* --- Smooth Floating Avatar for Profile --- */
+.profile-avatar {
+    animation: floatProfileAvatar 5s ease-in-out infinite;
+    transform-origin: center center;
+}
+
+@keyframes floatProfileAvatar {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg) scale(1);
+    }
+    50% {
+        transform: translateY(-7px) rotate(2deg) scale(1.03);
+    }
+}
+
+/* --- Micro animations for list rows --- */
+.table-hover tbody tr {
+    transition: var(--transition) !important;
+}
+
+.table-hover tbody tr:hover {
+    transform: translateX(6px) scale(1.002);
+    background-color: rgba(14, 165, 163, 0.03) !important;
+}
+
+.table-hover tbody tr:hover td {
+    color: var(--primary-dark) !important;
+}

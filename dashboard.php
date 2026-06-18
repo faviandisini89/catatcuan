@@ -42,7 +42,7 @@ mysqli_stmt_execute($stmt_target);
 $target_terbaru = mysqli_stmt_get_result($stmt_target);
 ?>
 <main class="container py-4">
-    <div class="dashboard-hero reveal mb-4">
+    <div class="dashboard-hero reveal mb-4" data-aos="fade-down" data-aos-duration="800">
         <div>
             <p class="mb-1 text-white-50">Selamat datang kembali</p>
             <h2 class="fw-bold text-white mb-0">Halo, <?= e($_SESSION['nama']); ?> 👋</h2>
@@ -54,14 +54,14 @@ $target_terbaru = mysqli_stmt_get_result($stmt_target);
     </div>
 
     <div class="row g-4 mb-4">
-        <div class="col-md-6 col-xl-3 reveal"><div class="stat-card stat-saldo"><i class="bi bi-wallet2"></i><span>Total Saldo</span><h4><?= rupiah($saldo); ?></h4></div></div>
-        <div class="col-md-6 col-xl-3 reveal"><div class="stat-card stat-income"><i class="bi bi-arrow-down-circle"></i><span>Total Pemasukan</span><h4><?= rupiah($total_pemasukan); ?></h4></div></div>
-        <div class="col-md-6 col-xl-3 reveal"><div class="stat-card stat-expense"><i class="bi bi-arrow-up-circle"></i><span>Total Pengeluaran</span><h4><?= rupiah($total_pengeluaran); ?></h4></div></div>
-        <div class="col-md-6 col-xl-3 reveal"><div class="stat-card stat-target"><i class="bi bi-bullseye"></i><span>Target Aktif</span><h4><?= (int)$target_aktif; ?> / <?= (int)$jumlah_target; ?></h4></div></div>
+        <div class="col-md-6 col-xl-3 reveal" data-aos="fade-up" data-aos-delay="100" data-aos-duration="700"><div class="stat-card stat-saldo float-delay-1"><i class="bi bi-wallet2"></i><span>Total Saldo</span><h4><?= rupiah($saldo); ?></h4></div></div>
+        <div class="col-md-6 col-xl-3 reveal" data-aos="fade-up" data-aos-delay="200" data-aos-duration="700"><div class="stat-card stat-income float-delay-2"><i class="bi bi-arrow-down-circle"></i><span>Total Pemasukan</span><h4><?= rupiah($total_pemasukan); ?></h4></div></div>
+        <div class="col-md-6 col-xl-3 reveal" data-aos="fade-up" data-aos-delay="300" data-aos-duration="700"><div class="stat-card stat-expense float-delay-3"><i class="bi bi-arrow-up-circle"></i><span>Total Pengeluaran</span><h4><?= rupiah($total_pengeluaran); ?></h4></div></div>
+        <div class="col-md-6 col-xl-3 reveal" data-aos="fade-up" data-aos-delay="400" data-aos-duration="700"><div class="stat-card stat-target float-delay-4"><i class="bi bi-bullseye"></i><span>Target Aktif</span><h4><?= (int)$target_aktif; ?> / <?= (int)$jumlah_target; ?></h4></div></div>
     </div>
 
     <div class="row g-4">
-        <div class="col-lg-8 reveal">
+        <div class="col-lg-8 reveal" data-aos="fade-right" data-aos-delay="200" data-aos-duration="800">
             <div class="content-card h-100">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h5 class="fw-bold mb-0">Riwayat Transaksi Terbaru</h5>
@@ -84,14 +84,14 @@ $target_terbaru = mysqli_stmt_get_result($stmt_target);
                         </tbody>
                     </table>
                 </div>
-                <a href="transaksi.php" class="btn btn-outline-primary rounded-pill">Lihat Semua Transaksi</a>
+                <a href="transaksi.php" class="btn btn-outline-primary rounded-pill mt-3">Lihat Semua Transaksi</a>
             </div>
         </div>
-        <div class="col-lg-4 reveal">
+        <div class="col-lg-4 reveal" data-aos="fade-left" data-aos-delay="300" data-aos-duration="800">
             <div class="content-card h-100">
                 <h5 class="fw-bold mb-3">Target Tabungan Terbaru</h5>
-                <?php if (mysqli_num_rows($target_terbaru) > 0): while ($target = mysqli_fetch_assoc($target_terbaru)): $progress = progress_target($target['nominal_terkumpul'], $target['target_nominal']); ?>
-                    <div class="target-mini mb-4">
+                <?php $t = 0; if (mysqli_num_rows($target_terbaru) > 0): while ($target = mysqli_fetch_assoc($target_terbaru)): $progress = progress_target($target['nominal_terkumpul'], $target['target_nominal']); ?>
+                    <div class="target-mini mb-4" data-aos="fade-up" data-aos-delay="<?= 400 + ($t++ * 100); ?>" data-aos-duration="700">
                         <div class="d-flex justify-content-between"><strong><?= e($target['nama_target']); ?></strong><span><?= round($progress); ?>%</span></div>
                         <small class="text-muted"><?= rupiah($target['nominal_terkumpul']); ?> dari <?= rupiah($target['target_nominal']); ?></small>
                         <div class="progress mt-2"><div class="progress-bar" style="width: <?= $progress; ?>%"></div></div>
@@ -99,7 +99,7 @@ $target_terbaru = mysqli_stmt_get_result($stmt_target);
                 <?php endwhile; else: ?>
                     <p class="text-muted">Belum ada target tabungan.</p>
                 <?php endif; ?>
-                <a href="target_tabungan.php" class="btn btn-outline-primary rounded-pill w-100">Lihat Target</a>
+                <a href="target_tabungan.php" class="btn btn-outline-primary rounded-pill w-100 mt-2">Lihat Target</a>
             </div>
         </div>
     </div>

@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-md-8 col-lg-5">
-                <div class="auth-card reveal">
+                <div class="auth-card reveal" data-aos="zoom-in" data-aos-duration="800">
                     <h3 class="fw-bold mb-2">Login CatatCuan</h3>
                     <p class="text-muted mb-4">Masuk untuk melihat data keuangan pribadimu.</p>
                     <?php if (isset($_GET['register']) && $_GET['register'] === 'success'): ?><div class="alert alert-success">Register berhasil. Silakan login.</div><?php endif; ?>

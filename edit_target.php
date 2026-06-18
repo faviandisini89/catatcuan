@@ -11,7 +11,7 @@ mysqli_stmt_execute($stmt);
 $target = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 ?>
 <main class="container py-4">
-    <div class="form-card reveal mx-auto">
+    <div class="form-card reveal mx-auto" data-aos="zoom-in" data-aos-duration="800">
         <h3 class="fw-bold mb-2">Edit Target Tabungan</h3>
         <p class="text-muted mb-4">Status akan dihitung ulang otomatis setelah update.</p>
         <?php if (!$target): ?>

@@ -6,6 +6,8 @@ include 'includes/navbar.php';
 $id_user = $_SESSION['id_user'];
 $errors = [];
 $success = '';
+$delete_error = $_SESSION['delete_error'] ?? '';
+unset($_SESSION['delete_error']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $aksi = $_POST['aksi'] ?? '';
@@ -58,7 +60,7 @@ $jml_target = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt2))['total'] ?? 0;
 ?>
 <main class="container py-4">
     <div class="row g-4">
-        <div class="col-lg-4 reveal">
+        <div class="col-lg-4 reveal" data-aos="fade-right" data-aos-duration="800">
             <div class="content-card text-center h-100">
                 <div class="profile-avatar mx-auto mb-3"><i class="bi bi-person"></i></div>
                 <h4 class="fw-bold mb-1"><?= e($user['nama']); ?></h4>
@@ -70,7 +72,7 @@ $jml_target = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt2))['total'] ?? 0;
                 </div>
             </div>
         </div>
-        <div class="col-lg-8 reveal">
+        <div class="col-lg-8 reveal" data-aos="fade-left" data-aos-duration="800">
             <div class="content-card mb-4">
                 <h4 class="fw-bold">Edit Nama</h4>
                 <?php if ($success): ?><div class="alert alert-success"><?= e($success); ?></div><?php endif; ?>
@@ -91,7 +93,34 @@ $jml_target = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt2))['total'] ?? 0;
                     <div class="col-12"><button class="btn btn-primary rounded-pill px-4" type="submit">Update Password</button></div>
                 </form>
             </div>
+            
+            <div class="content-card mt-4 border border-danger border-opacity-25">
+                <h4 class="fw-bold text-danger"><i class="bi bi-exclamation-triangle-fill"></i> Hapus Akun</h4>
+                <p class="text-muted small">Setelah Anda menghapus akun, semua data Anda termasuk riwayat transaksi, target tabungan, dan pesan akan dihapus secara permanen dari server CatatCuan dan tidak dapat dipulihkan kembali.</p>
+                
+                <?php if ($delete_error): ?>
+                    <div class="alert alert-danger mb-3"><?= e($delete_error); ?></div>
+                <?php endif; ?>
+                
+                <form method="post" action="hapus_akun.php" class="row g-3 align-items-end">
+                    <div class="col-md-8">
+                        <label class="form-label text-danger">Masukkan Password untuk Konfirmasi</label>
+                        <div class="password-wrapper">
+                            <input type="password" name="password_konfirmasi" id="password_konfirmasi" class="form-control border-danger border-opacity-50" placeholder="Masukkan password akun Anda" required>
+                            <button type="button" class="password-toggle text-danger" onclick="togglePassword('password_konfirmasi', this)">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <button class="btn btn-danger rounded-pill w-100" type="submit" onclick="return confirm('Apakah Anda benar-benar yakin ingin menghapus akun Anda? Semua data keuangan Anda akan hilang selamanya.');">
+                            <i class="bi bi-trash3-fill"></i> Hapus Akun Saya
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 </main>
 <?php include 'includes/footer.php'; ?>
+

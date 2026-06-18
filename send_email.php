@@ -19,14 +19,14 @@ function kirimKodeVerifikasi($emailTujuan, $namaTujuan, $kode)
         $mail->SMTPAuth   = true;
 
         // GANTI bagian ini dengan email pengirim dan App Password Gmail kamu
-        $mail->Username = 'EMAIL_PENGIRIM_KAMU@gmail.com';
-        $mail->Password = 'APP_PASSWORD_GMAIL_KAMU';
+        $mail->Username = 'MASUKKAN_EMAIL_PENGIRIM_ANDA';
+        $mail->Password = 'MASUKKAN_APP_PASSWORD_ANDA';
 
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port       = 587;
 
         // Identitas pengirim
-        $mail->setFrom('EMAIL_PENGIRIM_KAMU@gmail.com', 'CatatCuan');
+        $mail->setFrom('EMAIL_PENGIRIM_ANDA@gmail.com', 'CatatCuan');
         $mail->addAddress($emailTujuan, $namaTujuan);
 
         // Format email

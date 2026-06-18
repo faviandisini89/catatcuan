@@ -54,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-md-8 col-lg-5">
-                <div class="auth-card reveal">
+                <div class="auth-card reveal" data-aos="zoom-in" data-aos-duration="800">
                     <h3 class="fw-bold mb-2">Buat Akun CatatCuan</h3>
                     <p class="text-muted mb-4">Daftar untuk mulai mencatat keuangan pribadi.</p>
                     <?php if ($errors): ?><div class="alert alert-danger"><?php foreach ($errors as $err) echo '<div>'.e($err).'</div>'; ?></div><?php endif; ?>

@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 <main class="container py-4">
-    <div class="form-card reveal mx-auto">
+    <div class="form-card reveal mx-auto" data-aos="zoom-in" data-aos-duration="800">
         <h3 class="fw-bold mb-2">Tambah Target Tabungan</h3>
         <p class="text-muted mb-4">Buat target seperti beli laptop, bayar UKT, atau dana darurat.</p>
         <?php if ($errors): ?><div class="alert alert-danger"><?php foreach($errors as $err) echo '<div>'.e($err).'</div>'; ?></div><?php endif; ?>

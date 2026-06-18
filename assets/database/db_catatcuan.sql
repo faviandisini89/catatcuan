@@ -65,7 +65,8 @@ CREATE TABLE `pesan` (
   `email` varchar(100) NOT NULL,
   `subjek` varchar(150) NOT NULL,
   `isi_pesan` text NOT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------

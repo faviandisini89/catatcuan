@@ -76,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $user && $user['is_verified'] == 0)
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-md-8 col-lg-5">
-                <div class="auth-card reveal">
+                <div class="auth-card reveal" data-aos="zoom-in" data-aos-duration="800">
                     <h3 class="fw-bold mb-2">Verifikasi Email</h3>
                     <p class="text-muted mb-4">Masukkan 6 digit kode OTP yang sudah dikirim ke email kamu.</p>
 

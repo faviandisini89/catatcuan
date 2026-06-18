@@ -5,7 +5,55 @@ document.addEventListener('DOMContentLoaded', function () {
         
         // Initialize scroll reveal observer after loading screen fades
         initScrollReveal();
+
+        // Initialize AOS (Animate On Scroll)
+        if (typeof AOS !== 'undefined') {
+            AOS.init({
+                duration: 700,
+                easing: 'ease-out-cubic',
+                once: false,
+                offset: 60,
+                mirror: true,
+            });
+        }
     }, 900);
+
+    // --- Typing text effect for Hero section ---
+    const typingEl = document.getElementById('typing-text');
+    if (typingEl) {
+        const words = ['Lebih Rapi', 'Lebih Mudah', 'Lebih Terarah', 'Lebih Aman'];
+        let wordIdx = 0;
+        let charIdx = 0;
+        let isDeleting = false;
+        let typingTimer;
+
+        function typeLoop() {
+            const currentWord = words[wordIdx];
+            if (isDeleting) {
+                charIdx--;
+                typingEl.textContent = currentWord.substring(0, charIdx);
+            } else {
+                charIdx++;
+                typingEl.textContent = currentWord.substring(0, charIdx);
+            }
+
+            let delay = isDeleting ? 60 : 110;
+
+            if (!isDeleting && charIdx === currentWord.length) {
+                // Pause at end of word
+                delay = 1600;
+                isDeleting = true;
+            } else if (isDeleting && charIdx === 0) {
+                isDeleting = false;
+                wordIdx = (wordIdx + 1) % words.length;
+                delay = 300;
+            }
+
+            typingTimer = setTimeout(typeLoop, delay);
+        }
+
+        typeLoop();
+    }
 
     // Delete confirmation prompt
     document.querySelectorAll('.btn-delete').forEach(function (btn) {
@@ -52,15 +100,18 @@ document.addEventListener('DOMContentLoaded', function () {
         if ('IntersectionObserver' in window) {
             const observerOptions = {
                 root: null,
-                rootMargin: '0px 0px -50px 0px', // Trigger slightly before element reaches viewport center
+                rootMargin: '0px 0px -50px 0px',
                 threshold: 0.08
             };
 
-            const revealObserver = new IntersectionObserver(function (entries, observer) {
+            const revealObserver = new IntersectionObserver(function (entries) {
                 entries.forEach(function (entry) {
                     if (entry.isIntersecting) {
+                        // Elemen masuk viewport — aktifkan animasi
                         entry.target.classList.add('active');
-                        observer.unobserve(entry.target);
+                    } else {
+                        // Elemen keluar viewport — reset agar bisa animasi lagi
+                        entry.target.classList.remove('active');
                     }
                 });
             }, observerOptions);
@@ -92,3 +143,54 @@ function togglePassword(inputId, button) {
         icon.classList.add("bi-eye");
     }
 }
+
+// --- Navbar anchor smooth scroll + active highlight (Landing page only) ---
+(function () {
+    const anchors = document.querySelectorAll('.nav-anchor');
+    if (!anchors.length) return;
+
+    // Smooth scroll with navbar offset
+    anchors.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+            const targetId = link.getAttribute('href');
+            if (!targetId || !targetId.startsWith('#')) return;
+            const target = document.querySelector(targetId);
+            if (!target) return;
+            e.preventDefault();
+            const navH = document.querySelector('.navbar') ? document.querySelector('.navbar').offsetHeight : 70;
+            const top  = target.getBoundingClientRect().top + window.scrollY - navH - 10;
+            window.scrollTo({ top: top, behavior: 'smooth' });
+
+            // Collapse mobile nav
+            const bsCollapse = document.getElementById('mainNavbar');
+            if (bsCollapse && bsCollapse.classList.contains('show')) {
+                const toggler = document.querySelector('.navbar-toggler');
+                if (toggler) toggler.click();
+            }
+        });
+    });
+
+    // Highlight active anchor on scroll
+    function updateActive() {
+        const navH = document.querySelector('.navbar') ? document.querySelector('.navbar').offsetHeight + 20 : 90;
+        const sections = ['hero', 'tentang', 'fitur', 'cara-kerja', 'faq'];
+        let current = 'hero';
+
+        sections.forEach(function (id) {
+            const el = document.getElementById(id);
+            if (el && el.getBoundingClientRect().top <= navH) {
+                current = id;
+            }
+        });
+
+        anchors.forEach(function (link) {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) {
+                link.classList.add('active');
+            }
+        });
+    }
+
+    window.addEventListener('scroll', updateActive, { passive: true });
+    updateActive();
+})();
